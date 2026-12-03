@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>언론수용자 조사 분석 리포트</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
+  <style>
+    :root{font-family:system-ui,"Malgun Gothic",sans-serif;color:#17233b;background:#f4f6fa}
+    *{box-sizing:border-box}body{margin:0}button{font:inherit}
+    .layout{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr)}
+    aside{background:#15243b;color:#fff;padding:22px 14px}
+    aside h1{font-size:17px;margin:0 8px 18px}
+    #case-list{display:grid;gap:5px}
+    .case-button{border:0;border-radius:7px;background:transparent;color:#d8e1ef;text-align:left;padding:10px;cursor:pointer}
+    .case-button:hover,.case-button.active{background:#294363;color:#fff}
+    main{max-width:1280px;width:100%;margin:auto;padding:30px}
+    h2{margin:0 0 8px;font-size:26px}h3{margin:0 0 12px;font-size:18px}
+    .muted{color:#64748b}.panel{background:#fff;border:1px solid #e1e7ef;border-radius:12px;padding:20px;margin:18px 0;box-shadow:0 3px 12px #17233b0a}
+    .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px}
+    .chart-panel{min-width:0;margin:0}.chart{height:340px;width:100%}.source{font-size:13px;color:#64748b;margin:8px 0 0}
+    .table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}
+    th,td{border-bottom:1px solid #e5eaf1;padding:9px 10px;text-align:left;white-space:nowrap}
+    th{background:#f4f7fb;font-weight:650}td.num{text-align:right;font-variant-numeric:tabular-nums}
+    .interpretation{line-height:1.75;margin:7px 0}.empty{padding:18px;color:#64748b;background:#f8fafc;border-radius:8px}
+    @media(max-width:760px){.layout{grid-template-columns:1fr}aside{padding:14px}.case-button{white-space:nowrap}
+      #case-list{display:flex;overflow:auto}main{padding:18px}.chart{height:300px}}
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside><h1>2022 언론수용자 조사</h1><nav id="case-list" aria-label="사례 선택"></nav></aside>
+    <main>
+      <header><p class="muted">분석 결과 리포트</p><h2 id="case-title">사례를 선택하세요</h2><p id="case-meta" class="muted"></p></header>
+      <section class="panel"><h3>차트</h3><div id="charts" class="charts"></div></section>
+      <section class="panel"><h3>결과표</h3><div id="tables"></div></section>
+      <section class="panel"><h3>해석</h3><div id="interpretation"></div></section>
+    </main>
+  </div>
+  <script id="data" type="application/json">{"case01": {"research_question": "사람들은 어떤 매체로 뉴스를 이용하는가?", "variables": ["news_tv", "news_portal", "news_video", "news_msg", "news_sns", "news_paper", "news_radio", "news_count"], "valid_n": 58936, "interpretations": ["이용 비율 최고 매체는 TV(80.64%), 최저 매체는 라디오(5.00%)이다.", "응답자는 평균 2.04개 매체로 뉴스를 이용했으며, 표준편차는 1.15이다."], "news_count_mean": 2.0428770191394054, "news_count_sd": 1.150067222225795, "test_statistic": null, "effect_size": null, "charts": {"media_use": {"groups": ["TV", "포털", "온라인 동영상", "메신저", "SNS", "종이신문", "라디오"], "values": [80.64, 70.98, 18.47, 10.79, 6.4, 10.18, 5.0], "n": [58936, 58936, 58936, 58936, 58936, 58936, 58936], "test_statistic": null, "effect_size": null, "title": "뉴스 매체별 이용 비율(%)"}, "news_count_distribution": {"groups": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "values": [4.08, 30.43, 37.48, 17.98, 6.46, 2.6, 0.71, 0.19, 0.06, null], "n": [2404, 17936, 22092, 10596, 3807, 1534, 416, 114, 34, null], "test_statistic": null, "effect_size": null, "title": "이용한 뉴스 매체 수 분포(%)"}}}, "case02": {"research_question": "연령대별 뉴스 이용 매체는 다른가?", "variables": ["agegrp", "news_tv", "news_portal", "news_video"], "agegrp_source": "age_group", "valid_n": 58562, "interpretations": ["매체별 이용률이 가장 높은 연령대와 낮은 연령대는 TV: 최고 70세 이상 91.75%, 최저 20대 48.13%; 포털: 최고 30대 91.37%, 최저 70세 이상 19.51%; 온라인 동영상: 최고 40대 24.54%, 최저 70세 이상 5.60%이다.", "연령대와 가장 강한 연관성은 포털에서 나타났다(Cramér's V=0.543); 모두 p<.001."], "results": [{"label": "TV", "variable": "news_tv", "n": 58562, "chi_square": 6314.544754056675, "df": 5, "p_value": "<.001", "cramers_v": 0.3283696973550675, "expected_min": 1052.3720501348998, "expected_below_5": 0, "table": [{"age_group": "20대", "n": 5508, "not_used": 2857, "used": 2651, "use_percent": 48.12999273783588}, {"age_group": "30대", "n": 8637, "not_used": 2666, "used": 5971, "use_percent": 69.13280074099804}, {"age_group": "40대", "n": 9843, "not_used": 1998, "used": 7845, "use_percent": 79.7013105760439}, {"age_group": "50대", "n": 13185, "not_used": 1726, "used": 11459, "use_percent": 86.90936670458854}, {"age_group": "60대", "n": 12324, "not_used": 1194, "used": 11130, "use_percent": 90.31158714703018}, {"age_group": "70세 이상", "n": 9065, "not_used": 748, "used": 8317, "use_percent": 91.74848317705461}]}, {"label": "포털", "variable": "news_portal", "n": 58562, "chi_square": 17247.215786238485, "df": 5, "p_value": "<.001", "cramers_v": 0.5426896618003139, "expected_min": 1604.3759434445544, "expected_below_5": 0, "table": [{"age_group": "20대", "n": 5508, "not_used": 554, "used": 4954, "use_percent": 89.94190268700073}, {"age_group": "30대", "n": 8637, "not_used": 745, "used": 7892, "use_percent": 91.37431978696307}, {"age_group": "40대", "n": 9843, "not_used": 977, "used": 8866, "use_percent": 90.07416438077823}, {"age_group": "50대", "n": 13185, "not_used": 2625, "used": 10560, "use_percent": 80.09101251422071}, {"age_group": "60대", "n": 12324, "not_used": 4861, "used": 7463, "use_percent": 60.55663745537163}, {"age_group": "70세 이상", "n": 9065, "not_used": 7296, "used": 1769, "use_percent": 19.514616657473802}]}, {"label": "온라인 동영상", "variable": "news_video", "n": 58562, "chi_square": 1534.831392513037, "df": 5, "p_value": "<.001", "cramers_v": 0.16189088103830654, "expected_min": 1018.324442471227, "expected_below_5": 0, "table": [{"age_group": "20대", "n": 5508, "not_used": 4336, "used": 1172, "use_percent": 21.278140885984023}, {"age_group": "30대", "n": 8637, "not_used": 6606, "used": 2031, "use_percent": 23.515109412990622}, {"age_group": "40대", "n": 9843, "not_used": 7428, "used": 2415, "use_percent": 24.535202682109116}, {"age_group": "50대", "n": 13185, "not_used": 10410, "used": 2775, "use_percent": 21.046643913538112}, {"age_group": "60대", "n": 12324, "not_used": 10398, "used": 1926, "use_percent": 15.628042843232718}, {"age_group": "70세 이상", "n": 9065, "not_used": 8557, "used": 508, "use_percent": 5.603971318257033}]}], "charts": {"news_tv": {"groups": ["20대", "30대", "40대", "50대", "60대", "70세 이상"], "values": [48.13, 69.13, 79.7, 86.91, 90.31, 91.75], "n": [5508, 8637, 9843, 13185, 12324, 9065], "test_statistic": 6314.544754056675, "effect_size": 0.3283696973550675, "title": "연령대별 TV 뉴스 이용 비율(%)"}, "news_portal": {"groups": ["20대", "30대", "40대", "50대", "60대", "70세 이상"], "values": [89.94, 91.37, 90.07, 80.09, 60.56, 19.51], "n": [5508, 8637, 9843, 13185, 12324, 9065], "test_statistic": 17247.215786238485, "effect_size": 0.5426896618003139, "title": "연령대별 포털 뉴스 이용 비율(%)"}, "news_video": {"groups": ["20대", "30대", "40대", "50대", "60대", "70세 이상"], "values": [21.28, 23.52, 24.54, 21.05, 15.63, 5.6], "n": [5508, 8637, 9843, 13185, 12324, 9065], "test_statistic": 1534.831392513037, "effect_size": 0.16189088103830654, "title": "연령대별 온라인 동영상 뉴스 이용 비율(%)"}}}, "case07": {"research_question": "뉴스 이용량과 언론 신뢰도는 관련이 있는가?", "variables": ["news_count", "ev_trust", "press_index", "age"], "interpretations": ["뉴스 이용량은 ev_trust(r=-0.037, ρ=-0.039) 및 press_index(r=-0.021, ρ=-0.023)와 약한 음의 상관을 보였다(모두 p<.001).", "age와 news_count의 상관은 더 컸다(r=-0.212, ρ=-0.237); ev_trust는 press_index 구성 문항이므로 두 변수 간 상관(r=0.814)은 부분-전체 관계로 주의가 필요하다."], "results": [{"pair": "news_count–ev_trust", "variables": ["news_count", "ev_trust"], "n": 58936, "pearson_r": -0.03681423395198885, "pearson_p": "<.001", "pearson_t": -8.943205781514957, "spearman_rho": -0.038746660360080454, "spearman_p": "<.001", "spearman_t_approx": -9.413334341623186}, {"pair": "news_count–press_index", "variables": ["news_count", "press_index"], "n": 58936, "pearson_r": -0.021140958439378042, "pearson_p": "<.001", "pearson_t": -5.13339526096043, "spearman_rho": -0.023102434586853297, "spearman_p": "<.001", "spearman_t_approx": -5.609919584846879}, {"pair": "news_count–age", "variables": ["news_count", "age"], "n": 58936, "pearson_r": -0.21171836572981742, "pearson_p": "<.001", "pearson_t": -52.5896091351632, "spearman_rho": -0.2373706029837514, "spearman_p": "<.001", "spearman_t_approx": -59.32028438759091}, {"pair": "ev_trust–press_index", "variables": ["ev_trust", "press_index"], "n": 58936, "pearson_r": 0.8142502528872755, "pearson_p": "<.001", "pearson_t": 340.50865072561123, "spearman_rho": 0.8048802027530431, "spearman_p": "<.001", "spearman_t_approx": 329.2602822289562}, {"pair": "ev_trust–age", "variables": ["ev_trust", "age"], "n": 58936, "pearson_r": 0.037847133131202464, "pearson_p": "<.001", "pearson_t": 9.194480861192778, "spearman_rho": 0.03779727373834085, "spearman_p": "<.001", "spearman_t_approx": 9.182350813391608}, {"pair": "press_index–age", "variables": ["press_index", "age"], "n": 58936, "pearson_r": 0.046696297439187656, "pearson_p": "<.001", "pearson_t": 11.348525089807685, "spearman_rho": 0.045641828145290574, "spearman_p": "<.001", "spearman_t_approx": 11.091717980762335}], "charts": {"pearson": {"groups": ["news_count–ev_trust", "news_count–press_index", "news_count–age", "ev_trust–press_index", "ev_trust–age", "press_index–age"], "values": [-0.03681423395198885, -0.021140958439378042, -0.21171836572981742, 0.8142502528872755, 0.037847133131202464, 0.046696297439187656], "n": [58936, 58936, 58936, 58936, 58936, 58936], "test_statistic": [-8.943205781514957, -5.13339526096043, -52.5896091351632, 340.50865072561123, 9.194480861192778, 11.348525089807685], "effect_size": [-0.03681423395198885, -0.021140958439378042, -0.21171836572981742, 0.8142502528872755, 0.037847133131202464, 0.046696297439187656], "p_values": ["<.001", "<.001", "<.001", "<.001", "<.001", "<.001"], "title": "Pearson correlation coefficients"}, "spearman": {"groups": ["news_count–ev_trust", "news_count–press_index", "news_count–age", "ev_trust–press_index", "ev_trust–age", "press_index–age"], "values": [-0.038746660360080454, -0.023102434586853297, -0.2373706029837514, 0.8048802027530431, 0.03779727373834085, 0.045641828145290574], "n": [58936, 58936, 58936, 58936, 58936, 58936], "test_statistic": [-9.413334341623186, -5.609919584846879, -59.32028438759091, 329.2602822289562, 9.182350813391608, 11.091717980762335], "effect_size": [-0.038746660360080454, -0.023102434586853297, -0.2373706029837514, 0.8048802027530431, 0.03779727373834085, 0.045641828145290574], "p_values": ["<.001", "<.001", "<.001", "<.001", "<.001", "<.001"], "title": "Spearman correlation coefficients"}}, "text": {"paper": "뉴스 이용량과 언론 신뢰(ev_trust)는 약한 음의 상관을 보였다(Pearson 추정값 r=-0.037, t=-8.94, p<.001; Spearman 추정값 ρ=-0.039, t 근사=-9.41, p<.001; n=58,936). 뉴스 이용량과 언론 평가 지수(press_index)도 약한 음의 상관을 보였다(Pearson 추정값 r=-0.021, t=-5.13, p<.001; Spearman 추정값 ρ=-0.023, t 근사=-5.61, p<.001; n=58,936). 상관계수 r와 ρ를 효과크기로 해석했으며, 두 변수 쌍 모두 계수의 절댓값이 작았다. 신뢰구간은 JSON에 값이 없어 보고하지 않았다.", "report": ["- news_count–ev_trust: Pearson r=-0.037, t=-8.94, p<.001; Spearman ρ=-0.039, t 근사=-9.41, p<.001; 약한 음의 상관, n=58,936.", "- news_count–press_index: Pearson r=-0.021, t=-5.13, p<.001; Spearman ρ=-0.023, t 근사=-5.61, p<.001; 약한 음의 상관, n=58,936.", "- 상관계수의 효과크기는 모두 작았다. JSON에 신뢰구간 값이 없어 제시하지 않았다."]}}}</script>
+  <script>
+    const raw = document.getElementById("data").textContent.trim();
+    const data = raw === "__DATA__" ? {} : JSON.parse(raw);
+    const list = document.getElementById("case-list");
+    const chartsRoot = document.getElementById("charts");
+    const tablesRoot = document.getElementById("tables");
+    const interpretationRoot = document.getElementById("interpretation");
+    const titleRoot = document.getElementById("case-title");
+    const metaRoot = document.getElementById("case-meta");
+    let chartInstances = [];
+
+    function display(value) {
+      if (value === null || value === undefined) return "표본 부족";
+      return typeof value === "number" ? value.toLocaleString("ko-KR") : String(value);
+    }
+    function addTable(parent, rows, title) {
+      if (!rows.length) return;
+      if (title) { const heading = document.createElement("h4"); heading.textContent = title; parent.append(heading); }
+      const keys = [...new Set(rows.flatMap(row => Object.keys(row).filter(key =>
+        !Array.isArray(row[key]) && (row[key] === null || typeof row[key] !== "object"))))];
+      const wrap = document.createElement("div"); wrap.className = "table-wrap";
+      const table = document.createElement("table");
+      const head = table.createTHead().insertRow();
+      keys.forEach(key => { const cell = document.createElement("th"); cell.textContent = key; head.append(cell); });
+      rows.forEach(row => {
+        const tr = table.createTBody().insertRow();
+        keys.forEach(key => { const cell = tr.insertCell(); cell.textContent = display(row[key]); });
+      });
+      wrap.append(table); parent.append(wrap);
+    }
+    function renderRatioChart(node, chart) {
+      return {tooltip:{trigger:"axis"},grid:{left:55,right:20,bottom:75,containLabel:true},
+        xAxis:{type:"category",data:chart.groups,axisLabel:{interval:0,rotate:25}},
+        yAxis:{type:"value",min:0},series:[{type:"bar",data:chart.values,
+          label:{show:true,position:"top",formatter:p=>display(p.value)}}]};
+    }
+    function renderMeanChart(node, chart) {
+      const low = chart.ci_lower || chart.lower_ci || [], high = chart.ci_upper || chart.upper_ci || [];
+      const errorData = (chart.groups || []).map((group,i)=>[group,low[i],high[i]]);
+      return {tooltip:{trigger:"axis"},grid:{left:55,right:20,bottom:65,containLabel:true},
+        xAxis:{type:"category",data:chart.groups},yAxis:{type:"value",min:1,max:5},
+        series:[
+          {type:"custom",data:errorData,renderItem:(params,api)=>{
+            if(api.value(1)==null||api.value(2)==null)return;
+            const x=api.coord([api.value(0),api.value(1)])[0], y1=api.coord([api.value(0),api.value(1)])[1];
+            const y2=api.coord([api.value(0),api.value(2)])[1];
+            return {type:"group",children:[{type:"line",shape:{x1:x,y1:y1,x2:x,y2:y2},style:{stroke:"#526b91"}},
+              {type:"line",shape:{x1:x-5,y1:y1,x2:x+5,y2:y1},style:{stroke:"#526b91"}},
+              {type:"line",shape:{x1:x-5,y1:y2,x2:x+5,y2:y2},style:{stroke:"#526b91"}}]};
+          }},
+          {type:"scatter",data:(chart.groups||[]).map((group,i)=>[group,chart.values[i]]),symbolSize:11}
+        ]};
+    }
+    function renderCoefficientChart(node, chart) {
+      const values = chart.coefficients || chart.values || [];
+      const low = chart.ci_lower || chart.lower_ci || [], high = chart.ci_upper || chart.upper_ci || [];
+      const series = [{type:"scatter",data:(chart.groups||[]).map((group,i)=>[values[i],group]),
+        symbolSize:11,markLine:{symbol:"none",data:[{xAxis:0}],lineStyle:{type:"dashed",color:"#8996a8"}}}];
+      if (low.length && high.length) series.unshift({type:"custom",
+        data:(chart.groups||[]).map((group,i)=>[group,low[i],high[i]]),renderItem:(params,api)=>{
+          if(api.value(1)==null||api.value(2)==null)return;
+          const y=api.coord([api.value(1),api.value(0)])[1], x1=api.coord([api.value(1),api.value(0)])[0];
+          const x2=api.coord([api.value(2),api.value(0)])[0];
+          return {type:"line",shape:{x1:x1,y1:y,x2:x2,y2:y},style:{stroke:"#526b91",lineWidth:2}};
+        }});
+      return {tooltip:{trigger:"item"},grid:{left:140,right:25,bottom:45,containLabel:true},
+        xAxis:{type:"value"},yAxis:{type:"category",data:chart.groups},series:series};
+    }
+    function chartSpecs(charts) {
+      return Object.values(charts||{}).flatMap(item =>
+        Array.isArray(item?.groups) ? [item] : Object.values(item||{}).filter(child=>Array.isArray(child?.groups)));
+    }
+    function renderCharts(item) {
+      chartInstances.forEach(chart=>chart.dispose()); chartInstances=[];
+      chartsRoot.replaceChildren();
+      const specs=chartSpecs(item.charts);
+      if(!specs.length){chartsRoot.innerHTML='<p class="empty">차트 자료가 없습니다.</p>';return;}
+      specs.forEach(spec=>{
+        const panel=document.createElement("article"); panel.className="panel chart-panel";
+        const heading=document.createElement("h3"); heading.textContent=spec.title||"";
+        const node=document.createElement("div"); node.className="chart";
+        const source=document.createElement("p"); source.className="source";
+        const ns=item.valid_n ?? spec.n ?? item.n;
+        const nText=Array.isArray(ns)?(ns.every(n=>n===ns[0])?display(ns[0]):`집단별 ${ns.map(display).join(", ")}`):display(ns);
+        source.textContent=`출처: 한국언론진흥재단 2022 언론수용자 조사(개인용), n=${nText}`;
+        panel.append(heading,node,source); chartsRoot.append(panel);
+        const bounds=[spec.ci_lower,spec.ci_upper,spec.lower_ci,spec.upper_ci].filter(Array.isArray);
+        if([spec.values,spec.coefficients,...bounds].filter(Array.isArray).some(values=>values.includes(null))||
+          (Array.isArray(ns)&&ns.includes(null))){
+          const note=document.createElement("p");note.className="muted";note.textContent="표본 부족";panel.append(note);
+        }
+        const type=spec.type||spec.chart_type||(spec.ci_lower||spec.lower_ci?"mean":
+          spec.coefficients||Array.isArray(spec.effect_size)?"coefficient":"ratio");
+        const option=type==="mean"?renderMeanChart(node,spec):
+          ["regression","coefficient","correlation"].includes(type)?renderCoefficientChart(node,spec):renderRatioChart(node,spec);
+        const instance=echarts.init(node); chartInstances.push(instance); instance.setOption(option);
+      });
+    }
+    function renderTables(item) {
+      tablesRoot.replaceChildren();
+      if(Array.isArray(item.results)){
+        const scalarRows=item.results.map(row=>Object.fromEntries(Object.entries(row).filter(([,v])=>
+          !Array.isArray(v)&&(v===null||typeof v!=="object"))));
+        addTable(tablesRoot,scalarRows,"");
+        item.results.forEach(row=>{if(Array.isArray(row.table))addTable(tablesRoot,row.table,row.label||row.variable);});
+      } else {
+        chartSpecs(item.charts).forEach(chart=>{
+          const rows=(chart.groups||[]).map((group,i)=>({group,value:(chart.values||chart.coefficients||[])[i],
+            n:Array.isArray(chart.n)?chart.n[i]:chart.n,
+            test_statistic:Array.isArray(chart.test_statistic)?chart.test_statistic[i]:chart.test_statistic,
+            effect_size:Array.isArray(chart.effect_size)?chart.effect_size[i]:chart.effect_size}));
+          addTable(tablesRoot,rows,chart.title);
+        });
+      }
+      if(!tablesRoot.childElementCount)tablesRoot.innerHTML='<p class="empty">결과표가 없습니다.</p>';
+    }
+    function renderCase(key) {
+      const item=data[key];
+      document.querySelectorAll(".case-button").forEach(button=>button.classList.toggle("active",button.dataset.key===key));
+      titleRoot.textContent=item?.research_question||`사례 ${key.slice(-2)} 결과 데이터가 없습니다.`;
+      metaRoot.textContent=item?.variables?`변수: ${item.variables.join(", ")}`:"";
+      if(item?.method)metaRoot.textContent+=` · 방법: ${item.method}`;
+      if(!item){chartInstances.forEach(chart=>chart.dispose());chartInstances=[];chartsRoot.replaceChildren();tablesRoot.replaceChildren();interpretationRoot.replaceChildren();return;}
+      renderCharts(item); renderTables(item); interpretationRoot.replaceChildren();
+      if(item.text&&typeof item.text==="object"&&!Array.isArray(item.text)){
+        Object.entries(item.text).forEach(([key,value])=>{
+          const heading=document.createElement("h4");heading.textContent=key==="paper"?"논문체":key==="report"?"보고서체":key;
+          interpretationRoot.append(heading);
+          const lines=Array.isArray(value)?value:[value];
+          lines.forEach(line=>{const p=document.createElement("p");p.className="interpretation";p.textContent=display(line);interpretationRoot.append(p);});
+        });
+      }else{
+        const lines=item.text||item.interpretations||item.interpretation_lines||item.interpretation;
+        (Array.isArray(lines)?lines:lines?[lines]:[]).forEach(line=>{
+          const p=document.createElement("p");p.className="interpretation";p.textContent=display(line);interpretationRoot.append(p);
+        });
+      }
+      if(!interpretationRoot.childElementCount)interpretationRoot.textContent="해석 문장이 데이터에 포함되어 있지 않습니다.";
+    }
+    for(let i=1;i<=15;i++){
+      const key=`case${String(i).padStart(2,"0")}`,button=document.createElement("button");
+      button.type="button";button.className="case-button";button.dataset.key=key;
+      button.textContent=`사례 ${String(i).padStart(2,"0")}${data[key]?.research_question?` · ${data[key].research_question}`:""}`;
+      button.addEventListener("click",()=>renderCase(key));list.append(button);
+    }
+    const first=Object.keys(data).find(key=>/^case(0[1-9]|1[0-5])$/.test(key));
+    if(first)renderCase(first);
+    window.addEventListener("resize",()=>chartInstances.forEach(chart=>chart.resize()));
+  </script>
+</body>
+</html>
