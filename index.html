@@ -49,8 +49,8 @@
     const metaRoot = document.getElementById("case-meta");
     let chartInstances = [];
 
-    function display(value) {
-      if (value === null || value === undefined) return "표본 부족";
+    function display(value, suppressed = false) {
+      if (value === null || value === undefined) return suppressed ? "표본 부족" : "해당 없음";
       return typeof value === "number" ? value.toLocaleString("ko-KR") : String(value);
     }
     function addTable(parent, rows, title) {
@@ -124,9 +124,13 @@
         const nText=Array.isArray(ns)?(ns.every(n=>n===ns[0])?display(ns[0]):`집단별 ${ns.map(display).join(", ")}`):display(ns);
         source.textContent=`출처: 한국언론진흥재단 2022 언론수용자 조사(개인용), n=${nText}`;
         panel.append(heading,node,source); chartsRoot.append(panel);
-        const bounds=[spec.ci_lower,spec.ci_upper,spec.lower_ci,spec.upper_ci].filter(Array.isArray);
-        if([spec.values,spec.coefficients,...bounds].filter(Array.isArray).some(values=>values.includes(null))||
-          (Array.isArray(ns)&&ns.includes(null))){
+        const plottedValues=spec.values||spec.coefficients||[];
+        const groupNs=spec.n??ns;
+        const hasSuppressedGroup=plottedValues.some((value,i)=>{
+          const n=Array.isArray(groupNs)?groupNs[i]:groupNs;
+          return value===null&&(n===null||(typeof n==="number"&&n<30));
+        });
+        if(hasSuppressedGroup){
           const note=document.createElement("p");note.className="muted";note.textContent="표본 부족";panel.append(note);
         }
         const type=spec.type||spec.chart_type||(spec.ci_lower||spec.lower_ci?"mean":
@@ -145,10 +149,16 @@
         item.results.forEach(row=>{if(Array.isArray(row.table))addTable(tablesRoot,row.table,row.label||row.variable);});
       } else {
         chartSpecs(item.charts).forEach(chart=>{
-          const rows=(chart.groups||[]).map((group,i)=>({group,value:(chart.values||chart.coefficients||[])[i],
-            n:Array.isArray(chart.n)?chart.n[i]:chart.n,
-            test_statistic:Array.isArray(chart.test_statistic)?chart.test_statistic[i]:chart.test_statistic,
-            effect_size:Array.isArray(chart.effect_size)?chart.effect_size[i]:chart.effect_size}));
+          const rows=(chart.groups||[]).map((group,i)=>{
+            const value=(chart.values||chart.coefficients||[])[i];
+            const n=Array.isArray(chart.n)?chart.n[i]:chart.n;
+            const suppressed=value===null&&(n===null||(typeof n==="number"&&n<30));
+            const statistic=Array.isArray(chart.test_statistic)?chart.test_statistic[i]:chart.test_statistic;
+            const effect=Array.isArray(chart.effect_size)?chart.effect_size[i]:chart.effect_size;
+            return {group,value:display(value,suppressed),n:display(n,suppressed),
+              test_statistic:display(statistic,Array.isArray(chart.test_statistic)&&suppressed),
+              effect_size:display(effect,Array.isArray(chart.effect_size)&&suppressed)};
+          });
           addTable(tablesRoot,rows,chart.title);
         });
       }
